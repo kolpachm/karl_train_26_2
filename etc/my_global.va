@@ -1,0 +1,11 @@
+[MY_GLOBAL]MY_DATA_T  Storage: DRAM  Access: RW  : MY_BIG_STR = 
+     Field: MY_DATA_T.FIELD1.FIELD1 Access: RW: INTEGER = Uninitialized
+     Field: MY_DATA_T.FIELD1.FIELD2 Access: RW: STRING[16] = Uninitialized
+   Field: MY_DATA_T.FIELD2 Access: RW: REAL = Uninitialized
+
+[MY_GLOBAL]MY_INT  Storage: DRAM  Access: RW  : INTEGER = Uninitialized
+
+[MY_GLOBAL]PARAM1  Storage: CMOS  Access: RW  : INTEGER = 155
+
+[MY_GLOBAL]PARAM2  Storage: SHADOW  Access: RW  : INTEGER = 58
+

@@ -1,7 +1,8 @@
 --------------------------------------------------------------------------------
 -- VA2KCL
--- Reads a FANUC variable dump (.VA) and converts every initialised value into
--- a KCL "SET VAR" command, written one per line to an output file.
+-- For every program named in prg_list, reads <VA_DEV><PROG>.VA and converts
+-- every initialised value into a KCL "SET VAR" command. All commands go to
+-- one output file (OUT_FILE), CR LF terminated.
 --
 --   [VARLIST]MY_PROG_LIST  Storage: DRAM  Access: RW  : ARRAY[100] OF STRING[64]
 --     [1] = 'MY_GLOBAL'
@@ -19,28 +20,36 @@
 -- Not handled: POSITION / XYZWPR / JOINTPOS (multi-line formats).
 --------------------------------------------------------------------------------
 PROGRAM VA2KCL
-%COMMENT = '1.0.2'
+%COMMENT = '2.0.3'
 %NOLOCKGROUP
 %NOBUSYLAMP
 
 CONST
-  IN_FILE    = 'MD:VARLIST.VA'
-  OUT_FILE   = 'UD1:VARLIST.CM'
-  CMD_PREFIX = 'KCL SET VAR '   -- use 'SET VAR ' for a RUNCF command file
+  VA_DEV     = 'MD:'            -- where <PROG>.VA files are read from
+  VA_EXT     = '.VA'
+  MAX_PROGS  = 20               -- size of prg_list
+  OUT_FILE   = 'UD1:VAR_RELOAD.CM'
+  CMD_PREFIX = 'KCL SET VAR '   -- .CM format; for a .CF (RUNCF) use 'SET VAR '
   SKIP_EMPTY = 1                -- 1 = do not emit elements whose value is ''
   EOF_STATUS = 2021             -- FILE-021 End of file
 
 VAR
+  -- Programs whose variables are exported. Fill in from TP
+  -- (DATA > KAREL Vars) or with SET VAR; '' / uninitialised entries are skipped.
+  prg_list IN CMOS FROM chsmain : ARRAY[MAX_PROGS] OF STRING[32]
+
   f_in      : FILE
   f_out     : FILE
   line_raw  : STRING[254]
   prefix    : STRING[64]        -- current '[PROG]'
   base      : STRING[200]       -- current array base '[PROG]NAME', '' if none
   status    : INTEGER
+  k         : INTEGER
   n_lines   : INTEGER
   n_out     : INTEGER
   n_skip    : INTEGER
-  done      : BOOLEAN
+  n_files   : INTEGER
+  n_fail    : INTEGER
 
 --------------------------------------------------------------------------------
 ROUTINE is_ws(c : STRING) : BOOLEAN
@@ -55,33 +64,33 @@ VAR
   i  : INTEGER
   j  : INTEGER
   n  : INTEGER
-  go_ : BOOLEAN
+  keep_on : BOOLEAN
 BEGIN
   n = STR_LEN(s)
   i = 1
-  go_ = TRUE
-  WHILE go_ DO
+  keep_on = TRUE
+  WHILE keep_on DO
     IF i > n THEN
-      go_ = FALSE
+      keep_on = FALSE
     ELSE
       IF is_ws(SUB_STR(s, i, 1)) THEN
         i = i + 1
       ELSE
-        go_ = FALSE
+        keep_on = FALSE
       ENDIF
     ENDIF
   ENDWHILE
 
   j = n
-  go_ = TRUE
-  WHILE go_ DO
+  keep_on = TRUE
+  WHILE keep_on DO
     IF j < i THEN
-      go_ = FALSE
+      keep_on = FALSE
     ELSE
       IF is_ws(SUB_STR(s, j, 1)) THEN
         j = j - 1
       ELSE
-        go_ = FALSE
+        keep_on = FALSE
       ENDIF
     ENDIF
   ENDWHILE
@@ -217,49 +226,81 @@ BEGIN
 END process_line
 
 --------------------------------------------------------------------------------
+-- Converts <VA_DEV><prog><VA_EXT> and appends the commands to f_out.
+-- A file that cannot be opened is reported and skipped (no abort).
+ROUTINE convert_file(prog : STRING)
+VAR
+  fname  : STRING[64]
+  st     : INTEGER
+  at_end : BOOLEAN
+  l0     : INTEGER
+  c0     : INTEGER
 BEGIN
-  n_lines = 0
-  n_out   = 0
-  n_skip  = 0
-  prefix  = ''
-  base    = ''
+  fname  = VA_DEV + prog + VA_EXT
+  l0     = n_lines
+  c0     = n_out
+  prefix = ''
+  base   = ''
 
-  OPEN FILE f_in ('RO', IN_FILE)
-  status = IO_STATUS(f_in)
-  IF status <> 0 THEN
-    WRITE TPERROR ('VA2KCL: open ', IN_FILE, ' failed ', status, CR)
-    ABORT
+  OPEN FILE f_in ('RO', fname)
+  st = IO_STATUS(f_in)
+  IF st <> 0 THEN
+    WRITE TPERROR ('VA2KCL: open ', fname, ' failed ', st, CR)
+    n_fail = n_fail + 1
+    RETURN
   ENDIF
 
-  OPEN FILE f_out ('RW', OUT_FILE)
-  status = IO_STATUS(f_out)
-  IF status <> 0 THEN
-    CLOSE FILE f_in
-    WRITE TPERROR ('VA2KCL: open ', OUT_FILE, ' failed ', status, CR)
-    ABORT
-  ENDIF
-
-  done = FALSE
-  WHILE NOT done DO
+  at_end = FALSE
+  WHILE NOT at_end DO
     line_raw = ''
-    READ f_in (line_raw)
-    status = IO_STATUS(f_in)
-    IF (status = 0) OR (status = EOF_STATUS) THEN
+    READ f_in (line_raw, CR)
+    st = IO_STATUS(f_in)
+    IF (st = 0) OR (st = EOF_STATUS) THEN
       IF STR_LEN(line_raw) > 0 THEN
         n_lines = n_lines + 1
         process_line(line_raw)
       ENDIF
     ENDIF
-    IF status <> 0 THEN
-      done = TRUE
+    IF st <> 0 THEN
+      at_end = TRUE
     ENDIF
   ENDWHILE
 
   CLOSE FILE f_in
-  CLOSE FILE f_out
 
-  IF status <> EOF_STATUS THEN
-    WRITE TPERROR ('VA2KCL: read error ', status, CR)
+  IF st <> EOF_STATUS THEN
+    WRITE TPERROR ('VA2KCL: read ', fname, ' error ', st, CR)
+    n_fail = n_fail + 1
+  ELSE
+    n_files = n_files + 1
   ENDIF
-  WRITE TPDISPLAY ('VA2KCL: lines=', n_lines, ' cmds=', n_out, ' skipped=', n_skip, CR)
+  WRITE TPDISPLAY (prog, ' lines=', n_lines - l0, ' cmds=', n_out - c0, ' st=', st, CR)
+END convert_file
+
+--------------------------------------------------------------------------------
+BEGIN
+  n_lines = 0
+  n_out   = 0
+  n_skip  = 0
+  n_files = 0
+  n_fail  = 0
+
+  OPEN FILE f_out ('RW', OUT_FILE)
+  status = IO_STATUS(f_out)
+  IF status <> 0 THEN
+    WRITE TPERROR ('VA2KCL: open ', OUT_FILE, ' failed ', status, CR)
+    ABORT
+  ENDIF
+  WRITE TPDISPLAY (CHR(128),CHR(137))
+  FOR k = 1 TO MAX_PROGS DO
+    IF NOT UNINIT(prg_list[k]) THEN
+      IF prg_list[k] <> '' THEN
+        convert_file(prg_list[k])
+      ENDIF
+    ENDIF
+  ENDFOR
+
+  CLOSE FILE f_out
+  WRITE TPDISPLAY ('VA2KCL: files=', n_files, ' failed=', n_fail, CR)
+  WRITE TPDISPLAY ('lines=', n_lines, ' cmds=', n_out, ' skipped=', n_skip, CR)
 END VA2KCL

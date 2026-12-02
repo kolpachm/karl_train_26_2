@@ -1,0 +1,42 @@
+[VA2KCL]PROG_LIST  Storage: DRAM  Access: RW  : ARRAY[20] OF STRING[32]
+  [1] = 'MY_GLOBAL'
+  [2] = 'LOGGER'
+  [3] = 'SAVE_LOG'
+  [4] = Uninitialized
+  [5] = Uninitialized
+  [6] = Uninitialized
+  [7] = Uninitialized
+  [8] = Uninitialized
+  [9] = Uninitialized
+  [10] = Uninitialized
+  [11] = Uninitialized
+  [12] = Uninitialized
+  [13] = Uninitialized
+  [14] = Uninitialized
+  [15] = Uninitialized
+  [16] = Uninitialized
+  [17] = Uninitialized
+  [18] = Uninitialized
+  [19] = Uninitialized
+  [20] = Uninitialized
+
+[VA2KCL]LINE_RAW  Storage: DRAM  Access: RW  : STRING[254] = ''
+
+[VA2KCL]PREFIX  Storage: DRAM  Access: RW  : STRING[64] = '[SAVE_LOG]'
+
+[VA2KCL]BASE  Storage: DRAM  Access: RW  : STRING[200] = ''
+
+[VA2KCL]STATUS  Storage: DRAM  Access: RW  : INTEGER = 0
+
+[VA2KCL]K  Storage: DRAM  Access: RW  : INTEGER = Uninitialized
+
+[VA2KCL]N_LINES  Storage: DRAM  Access: RW  : INTEGER = 14
+
+[VA2KCL]N_OUT  Storage: DRAM  Access: RW  : INTEGER = 9
+
+[VA2KCL]N_SKIP  Storage: DRAM  Access: RW  : INTEGER = 4
+
+[VA2KCL]N_FILES  Storage: DRAM  Access: RW  : INTEGER = 3
+
+[VA2KCL]N_FAIL  Storage: DRAM  Access: RW  : INTEGER = 0
+
