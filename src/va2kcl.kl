@@ -17,10 +17,11 @@
 --   Field: A.B Access: RW: TYPE = value  struct field    -> emitted
 --   Field: A.B  ARRAY[n] OF TYPE         array in struct -> sets array base
 -- Skipped: 'Uninitialized' values, and (optionally) empty strings ''.
--- Not handled: POSITION / XYZWPR / JOINTPOS (multi-line formats).
+-- Skipped and reported: POSITION / XYZWPR / JOINTPOS (value 'Group: n',
+-- data on following lines; not settable with a single SET VAR).
 --------------------------------------------------------------------------------
 PROGRAM VA2KCL
-%COMMENT = '4.0.1'
+%COMMENT = '4.0.2'
 %NOLOCKGROUP
 %NOBUSYLAMP
 
@@ -55,6 +56,7 @@ VAR
   n_skip    : INTEGER
   n_files   : INTEGER
   n_fail    : INTEGER
+  n_pos     : INTEGER           -- position variables skipped
   f_dbg     : FILE
   b_log     : BOOLEAN           -- TRUE = write DBG_FILE (uninitialised = FALSE)
   do_log    : BOOLEAN           -- effective log switch for this run
@@ -154,6 +156,15 @@ BEGIN
   IF val = 'Uninitialized' THEN
     n_skip = n_skip + 1
     RETURN
+  ENDIF
+  -- POSITION / JOINTPOS / XYZWPR: header value is 'Group: n', the data follows
+  -- on extra lines. Not expressible as one SET VAR line -> skip and report.
+  IF STR_LEN(val) >= 6 THEN
+    IF SUB_STR(val, 1, 6) = 'Group:' THEN
+      n_pos = n_pos + 1
+      WRITE TPDISPLAY ('POS skipped: ', full_name, CR)
+      RETURN
+    ENDIF
   ENDIF
   IF (SKIP_EMPTY = 1) AND (val = CHR(39) + CHR(39)) THEN
     n_skip = n_skip + 1
@@ -317,6 +328,7 @@ BEGIN
   n_skip  = 0
   n_files = 0
   n_fail  = 0
+  n_pos   = 0
 
   OPEN FILE f_out ('RW', OUT_FILE)
   status = IO_STATUS(f_out)
@@ -356,4 +368,5 @@ BEGIN
 
   WRITE TPDISPLAY ('VA2KCL: files=', n_files, ' failed=', n_fail, CR)
   WRITE TPDISPLAY ('lines=', n_lines, ' cmds=', n_out, ' skipped=', n_skip, CR)
+  WRITE TPDISPLAY ('positions skipped=', n_pos, CR)
 END VA2KCL
