@@ -1,0 +1,170 @@
+PROGRAM varlist
+----------------------------------------------------
+-- Creation date: 2026-11-29
+-- Created by: msk
+----------------------------------------------------
+-- Version info:
+--   1.0 - first release
+----------------------------------------------------
+-- Function: 
+----------------------------------------------------
+-- Last modified: 2026-11-29
+-- Last modified by: msk
+----------------------------------------------------
+%COMMENT = 'v1.9.4'
+--%ALPHABETIZE
+%NOLOCKGROUP
+%NOBUSYLAMP
+%NOPAUSE = ERROR + COMMAND + TPENABLE
+%NOPAUSESHFT
+%NOABORT = ERROR
+--%SYSTEM
+--%PRIORITY = 49
+%INCLUDE KLEVKEYS
+%INCLUDE KLEVKMSK
+%INCLUDE KLEVCCDF
+%INCLUDE KLIOUOP
+%INCLUDE KLIOTYPS
+--CONST
+TYPE
+    str_var_data FROM my_global = STRUCTURE
+        prog_name : STRING[64]
+        var_name : STRING[64]
+        unitit_b : BOOLEAN
+        type_name : STRING[16]
+        dims: ARRAY[3] OF INTEGER
+        type_value : INTEGER
+        slen : INTEGER
+    ENDSTRUCTURE
+    my_str FROM my_global = STRUCTURE 
+       field1 : INTEGER
+       field2 : STRING[16]
+    ENDSTRUCTURE 
+    my_big_str FROM my_global = STRUCTURE
+       field1 : my_str
+       field2 : REAL
+    ENDSTRUCTURE
+
+VAR
+my_data_t FROM my_global : my_big_str
+prog_name : STRING[64]
+prog_type : INTEGER
+n_skip : INTEGER
+format : INTEGER
+my_prog_list : ARRAY[100] OF STRING[64]
+n_progs : INTEGER
+status : INTEGER
+f_index : INTEGER
+var_name : STRING[64]
+var_type : INTEGER
+ary_nam : ARRAY[100] OF STRING[64]
+n_vars : INTEGER
+i,j : INTEGER
+format_var : INTEGER
+var_data : ARRAY[100] OF str_var_data
+debug : BOOLEAN
+var_prog_name : STRING[64]
+tmp_var_name : STRING[64]
+typ_prog_name : STRING[64]
+type_name : STRING[16]
+group_num : INTEGER
+entry : INTEGER
+----------------------------------------------------
+-- ROUTINE DECL
+----------------------------------------------------
+%include my_lib_h
+----------------------------------------------------
+-- BEGIN varlist
+----------------------------------------------------
+BEGIN
+
+    IF UNINIT(prog_name) THEN prog_name = '*'; ENDIF
+    IF UNINIT(prog_type) THEN prog_type = 7; ENDIF
+    IF UNINIT(n_skip) THEN n_skip = 0; ENDIF -- 0 for first call
+    IF UNINIT(format) THEN format = 1; ENDIF -- prog_list returns name only on format 1
+    IF UNINIT(var_type) THEN var_type = 0; ENDIF
+    IF UNINIT(debug) THEN debug = FALSE; ENDIF
+    f_index = 0
+    FOR i=1 TO ARRAY_LEN(my_prog_list) DO
+        my_prog_list[i] = ''
+    ENDFOR
+    FOR i=1 TO ARRAY_LEN(ary_nam) DO
+        ary_nam[i] = ''
+    ENDFOR
+    FOR i=1 TO ARRAY_LEN(var_data) DO
+        var_data[i].prog_name = ''
+        var_data[i].var_name = ''
+        var_data[i].type_value = 0
+        var_data[i].type_name = ''
+        var_data[i].slen = 0
+    ENDFOR
+    PROG_LIST(prog_name, prog_type, n_skip, format, my_prog_list, n_progs,status,f_index)
+    IF status <> 0 THEN
+        POST_ERR(status, '', 0, 0)
+    ENDIF
+    var_name = '*'
+    n_skip = 0
+    
+    FOR i=1 TO ARRAY_LEN(my_prog_list) DO 
+        IF my_prog_list[i] = '' THEN 
+            GOTO cont_ 
+        ENDIF
+        -- get progname
+        format_var = 1 -- returns array of progname only to ary_nam
+        VAR_LIST(my_prog_list[i], var_name, var_type, n_skip, format_var, ary_nam, n_vars, status)
+        IF status <> 0 THEN
+            POST_ERR(status, '', 0, 0)
+        ENDIF
+        IF debug THEN
+            PAUSE
+        ENDIF
+        --PAUSE
+        FOR j=1 TO n_vars DO
+            var_data[j].prog_name = ary_nam[j]
+        ENDFOR
+        -- get variable name 
+        format_var = 2 --returns variable name only to ary_nam
+        VAR_LIST(my_prog_list[i], var_name, var_type, n_skip, format_var, ary_nam, n_vars, status)
+        IF status <> 0 THEN
+            POST_ERR(status, '', 0, 0)
+        ENDIF
+        FOR j=1 TO n_vars DO
+            var_data[j].var_name = ary_nam[j]
+        ENDFOR
+        cont_::
+        IF debug THEN
+            PAUSE
+        ENDIF
+    ENDFOR
+    FOR i=1 TO ARRAY_LEN(var_data) DO
+        IF var_data[i].prog_name = '' THEN
+            GOTO cont2_
+        ENDIF
+        VAR_INFO(var_data[i].prog_name, var_data[i].var_name, var_data[i].unitit_b, var_data[i].type_name, var_data[i].type_value, var_data[i].dims, var_data[i].slen, status)
+        IF status <> 0 THEN
+            POST_ERR(status, '', 0, 0)
+        ENDIF
+    cont2_::
+    ENDFOR
+    -- for user defined data type - creade temporary var 
+    FOR i=1 TO ARRAY_LEN(var_data) DO
+        IF var_data[i].var_name = '' THEN
+            GOTO cont3_
+        ENDIF
+        IF var_data[i].type_value = 210 THEN
+            -- create temporary variable for user defined type
+            var_prog_name = ''
+            tmp_var_name = 'tmp_var_strct'
+            typ_prog_name = var_data[i].prog_name
+            type_name = var_data[i].type_name
+            group_num = 0
+            CREATE_VAR(var_prog_name,tmp_var_name,typ_prog_name,type_name,group_num,0,0,0,status)
+            IF status <> 0 THEN
+                POST_ERR(status, '', 0, 1)
+            ENDIF
+            --- compilation problem - tmp_var_struct does not known for compiler
+            GET_VAR(entry, var_data[i].prog_name, var_data[i].var_name, tmp_var_strct, status)
+        ENDIF
+    cont3_::
+    ENDFOR
+END varlist

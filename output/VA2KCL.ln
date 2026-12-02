@@ -1,0 +1,159 @@
+
+LINENO   48,1927,        RETURN ((c = ' ') OR (c = CHR(9)) OR (c = CHR(10)) OR (c = CHR(13)))
+LINENO   49,1999,      END is_ws
+LINENO   60,2273,        n = STR_LEN(s)
+LINENO   61,2291,        i = 1
+LINENO   62,2300,        go_ = TRUE
+LINENO   63,2314,        WHILE go_ DO
+LINENO   64,2330,          IF i > n THEN
+LINENO   65,2349,            go_ = FALSE
+LINENO   66,2368,          ELSE
+LINENO   67,2378,            IF is_ws(SUB_STR(s, i, 1)) THEN
+LINENO   68,2417,              i = i + 1
+LINENO   69,2436,            ELSE
+LINENO   70,2448,              go_ = FALSE
+LINENO   71,2469,            ENDIF
+LINENO   72,2482,          ENDIF
+LINENO   73,2493,        ENDWHILE
+LINENO   75,2507,        j = n
+LINENO   76,2516,        go_ = TRUE
+LINENO   77,2530,        WHILE go_ DO
+LINENO   78,2546,          IF j < i THEN
+LINENO   79,2565,            go_ = FALSE
+LINENO   80,2584,          ELSE
+LINENO   81,2594,            IF is_ws(SUB_STR(s, j, 1)) THEN
+LINENO   82,2633,              j = j - 1
+LINENO   83,2652,            ELSE
+LINENO   84,2664,              go_ = FALSE
+LINENO   85,2685,            ENDIF
+LINENO   86,2698,          ENDIF
+LINENO   87,2709,        ENDWHILE
+LINENO   89,2723,        IF j < i THEN
+LINENO   90,2740,          res = ''
+LINENO   91,2754,        ELSE
+LINENO   92,2762,          res = SUB_STR(s, i, j - i + 1)
+LINENO   93,2798,        ENDIF
+LINENO   94,2807,      END str_trim
+LINENO   104,3101,        val = ''
+LINENO   105,3113,        p = INDEX(t, ' = ')
+LINENO   106,3136,        IF p = 0 THEN
+LINENO   107,3153,          RETURN (FALSE)
+LINENO   108,3173,        ENDIF
+LINENO   109,3182,        n = STR_LEN(t)
+LINENO   110,3200,        IF p + 3 <= n THEN
+LINENO   111,3222,          tmp = SUB_STR(t, p + 3, n - p - 2)
+LINENO   112,3262,          str_trim(tmp, val)
+LINENO   113,3286,        ENDIF
+LINENO   114,3295,        RETURN (TRUE)
+LINENO   115,3312,      END get_value
+LINENO   123,3530,        p = INDEX(s, ' ')
+LINENO   124,3551,        IF p = 0 THEN
+LINENO   125,3568,          tok = s
+LINENO   126,3581,        ELSE
+LINENO   127,3589,          tok = SUB_STR(s, 1, p - 1)
+LINENO   128,3621,        ENDIF
+LINENO   129,3630,      END first_token
+LINENO   134,3786,        IF (full_name = '') OR (val = '') THEN
+LINENO   135,3828,          RETURN                           -- struct header / malformed line
+LINENO   136,3900,        ENDIF
+LINENO   137,3909,        IF val = 'Uninitialized' THEN
+LINENO   138,3942,          n_skip = n_skip + 1
+LINENO   139,3967,          RETURN
+LINENO   140,3979,        ENDIF
+LINENO   141,3988,        IF (SKIP_EMPTY = 1) AND (val = CHR(39) + CHR(39)) THEN
+LINENO   142,4046,          n_skip = n_skip + 1
+LINENO   143,4071,          RETURN
+LINENO   144,4083,        ENDIF
+LINENO   146,4163,        WRITE f_out (CMD_PREFIX, full_name, ' = ', val, CHR(13), CR)
+LINENO   147,4227,        n_out = n_out + 1
+LINENO   148,4248,      END emit
+LINENO   161,4546,        str_trim(raw, t)
+LINENO   162,4566,        n = STR_LEN(t)
+LINENO   163,4584,        IF n = 0 THEN
+LINENO   164,4601,          RETURN
+LINENO   165,4613,        ENDIF
+LINENO   168,4688,        IF SUB_STR(raw, 1, 1) = '[' THEN
+LINENO   169,4724,          p = INDEX(t, ']')
+LINENO   170,4747,          IF (p = 0) OR (p >= n) THEN
+LINENO   171,4780,            RETURN
+LINENO   172,4794,          ENDIF
+LINENO   173,4805,          prefix = SUB_STR(t, 1, p)
+LINENO   174,4836,          rest = SUB_STR(t, p + 1, n - p)
+LINENO   175,4873,          first_token(rest, nm)
+LINENO   176,4900,          has_eq = get_value(raw, val)
+LINENO   177,4934,          IF has_eq THEN
+LINENO   178,4954,            base = ''
+LINENO   179,4971,            emit(prefix + nm, val)
+LINENO   180,5001,          ELSE
+LINENO   181,5011,            base = prefix + nm
+LINENO   182,5037,          ENDIF
+LINENO   183,5048,          RETURN
+LINENO   184,5060,        ENDIF
+LINENO   187,5117,        IF n > 7 THEN
+LINENO   188,5134,          IF SUB_STR(t, 1, 7) = 'Field: ' THEN
+LINENO   189,5176,            rest = SUB_STR(t, 8, n - 7)
+LINENO   190,5211,            first_token(rest, nm)
+LINENO   191,5240,            has_eq = get_value(raw, val)
+LINENO   192,5276,            IF has_eq THEN
+LINENO   193,5298,              base = ''
+LINENO   194,5317,              emit(prefix + nm, val)
+LINENO   195,5349,            ELSE
+LINENO   196,5361,              base = prefix + nm
+LINENO   197,5389,            ENDIF
+LINENO   198,5402,            RETURN
+LINENO   199,5416,          ENDIF
+LINENO   200,5427,        ENDIF
+LINENO   203,5487,        IF SUB_STR(t, 1, 1) = '[' THEN
+LINENO   204,5521,          IF base = '' THEN
+LINENO   205,5544,            RETURN
+LINENO   206,5558,          ENDIF
+LINENO   207,5569,          p = INDEX(t, ']')
+LINENO   208,5592,          IF p = 0 THEN
+LINENO   209,5611,            RETURN
+LINENO   210,5625,          ENDIF
+LINENO   211,5636,          has_eq = get_value(raw, val)
+LINENO   212,5670,          IF has_eq THEN
+LINENO   213,5690,            emit(base + SUB_STR(t, 1, p), val)
+LINENO   214,5732,          ENDIF
+LINENO   215,5743,        ENDIF
+LINENO   217,5809,      END process_line
+LINENO   221,5918,        n_lines = 0
+LINENO   222,5933,        n_out   = 0
+LINENO   223,5948,        n_skip  = 0
+LINENO   224,5963,        prefix  = ''
+LINENO   225,5979,        base    = ''
+LINENO   227,5997,        OPEN FILE f_in ('RO', IN_FILE)
+LINENO   228,6031,        status = IO_STATUS(f_in)
+LINENO   229,6059,        IF status <> 0 THEN
+LINENO   230,6082,          WRITE TPERROR ('VA2KCL: open ', IN_FILE, ' failed ', status, CR)
+LINENO   231,6152,          ABORT
+LINENO   232,6163,        ENDIF
+LINENO   234,6174,        OPEN FILE f_out ('RW', OUT_FILE)
+LINENO   235,6210,        status = IO_STATUS(f_out)
+LINENO   236,6239,        IF status <> 0 THEN
+LINENO   237,6262,          CLOSE FILE f_in
+LINENO   238,6283,          WRITE TPERROR ('VA2KCL: open ', OUT_FILE, ' failed ', status, CR)
+LINENO   239,6354,          ABORT
+LINENO   240,6365,        ENDIF
+LINENO   242,6376,        done = FALSE
+LINENO   243,6392,        WHILE NOT done DO
+LINENO   244,6413,          line_raw = ''
+LINENO   245,6432,          READ f_in (line_raw)
+LINENO   246,6458,          status = IO_STATUS(f_in)
+LINENO   247,6488,          IF (status = 0) OR (status = EOF_STATUS) THEN
+LINENO   248,6539,            IF STR_LEN(line_raw) > 0 THEN
+LINENO   249,6576,              n_lines = n_lines + 1
+LINENO   250,6607,              process_line(line_raw)
+LINENO   251,6639,            ENDIF
+LINENO   252,6652,          ENDIF
+LINENO   253,6663,          IF status <> 0 THEN
+LINENO   254,6688,            done = TRUE
+LINENO   255,6707,          ENDIF
+LINENO   256,6718,        ENDWHILE
+LINENO   258,6732,        CLOSE FILE f_in
+LINENO   259,6751,        CLOSE FILE f_out
+LINENO   261,6773,        IF status <> EOF_STATUS THEN
+LINENO   262,6805,          WRITE TPERROR ('VA2KCL: read error ', status, CR)
+LINENO   263,6860,        ENDIF
+LINENO   264,6869,        WRITE TPDISPLAY ('VA2KCL: lines=', n_lines, ' cmds=', n_out, ' skipped=', n_skip, CR)
+LINENO   265,6958,      END VA2KCL

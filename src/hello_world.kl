@@ -1,0 +1,12 @@
+PROGRAM hello_world
+VAR 
+ i :INTEGER	
+ j :INTEGER
+BEGIN 
+	-- clear screen home cursor
+	WRITE(CHR(128),CHR(137))
+	WRITE('Zadej integer:  ')
+	READ(i)
+	WRITE('Zadal si: ',i,CR)
+	WRITE(CR,'AHOJ',CR)
+END hello_world

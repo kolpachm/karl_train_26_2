@@ -1,0 +1,7 @@
+
+LINENO   7,92,       WRITE(CHR(128),CHR(137))
+LINENO   8,119,       WRITE('Zadej integer:  ')
+LINENO   9,147,       READ(i)
+LINENO   10,157,       WRITE('Zadal si: ',i,CR)
+LINENO   11,184,       WRITE(CR,'AHOJ',CR)
+LINENO   12,206,      END hello_world

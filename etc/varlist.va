@@ -1,0 +1,1249 @@
+[VARLIST]PROG_NAME  Storage: DRAM  Access: RW  : STRING[64] = 'my_*'
+
+[VARLIST]PROG_TYPE  Storage: DRAM  Access: RW  : INTEGER = 7
+
+[VARLIST]N_SKIP  Storage: DRAM  Access: RW  : INTEGER = 0
+
+[VARLIST]FORMAT  Storage: DRAM  Access: RW  : INTEGER = 1
+
+[VARLIST]MY_PROG_LIST  Storage: DRAM  Access: RW  : ARRAY[100] OF STRING[64]
+  [1] = 'MY_GLOBAL'
+  [2] = 'MY_LIB'
+  [3] = ''
+  [4] = ''
+  [5] = ''
+  [6] = ''
+  [7] = ''
+  [8] = ''
+  [9] = ''
+  [10] = ''
+  [11] = ''
+  [12] = ''
+  [13] = ''
+  [14] = ''
+  [15] = ''
+  [16] = ''
+  [17] = ''
+  [18] = ''
+  [19] = ''
+  [20] = ''
+  [21] = ''
+  [22] = ''
+  [23] = ''
+  [24] = ''
+  [25] = ''
+  [26] = ''
+  [27] = ''
+  [28] = ''
+  [29] = ''
+  [30] = ''
+  [31] = ''
+  [32] = ''
+  [33] = ''
+  [34] = ''
+  [35] = ''
+  [36] = ''
+  [37] = ''
+  [38] = ''
+  [39] = ''
+  [40] = ''
+  [41] = ''
+  [42] = ''
+  [43] = ''
+  [44] = ''
+  [45] = ''
+  [46] = ''
+  [47] = ''
+  [48] = ''
+  [49] = ''
+  [50] = ''
+  [51] = ''
+  [52] = ''
+  [53] = ''
+  [54] = ''
+  [55] = ''
+  [56] = ''
+  [57] = ''
+  [58] = ''
+  [59] = ''
+  [60] = ''
+  [61] = ''
+  [62] = ''
+  [63] = ''
+  [64] = ''
+  [65] = ''
+  [66] = ''
+  [67] = ''
+  [68] = ''
+  [69] = ''
+  [70] = ''
+  [71] = ''
+  [72] = ''
+  [73] = ''
+  [74] = ''
+  [75] = ''
+  [76] = ''
+  [77] = ''
+  [78] = ''
+  [79] = ''
+  [80] = ''
+  [81] = ''
+  [82] = ''
+  [83] = ''
+  [84] = ''
+  [85] = ''
+  [86] = ''
+  [87] = ''
+  [88] = ''
+  [89] = ''
+  [90] = ''
+  [91] = ''
+  [92] = ''
+  [93] = ''
+  [94] = ''
+  [95] = ''
+  [96] = ''
+  [97] = ''
+  [98] = ''
+  [99] = ''
+  [100] = ''
+
+[VARLIST]N_PROGS  Storage: DRAM  Access: RW  : INTEGER = 2
+
+[VARLIST]STATUS  Storage: DRAM  Access: RW  : INTEGER = 0
+
+[VARLIST]F_INDEX  Storage: DRAM  Access: RW  : INTEGER = 1
+
+[VARLIST]VAR_NAME  Storage: DRAM  Access: RW  : STRING[64] = '*'
+
+[VARLIST]VAR_TYPE  Storage: DRAM  Access: RW  : INTEGER = 0
+
+[VARLIST]ARY_NAM  Storage: DRAM  Access: RW  : ARRAY[100] OF STRING[64]
+  [1] = 'MY_DATA_T'
+  [2] = 'MY_INT'
+  [3] = 'PARAM1'
+  [4] = 'PARAM2'
+  [5] = ''
+  [6] = ''
+  [7] = ''
+  [8] = ''
+  [9] = ''
+  [10] = ''
+  [11] = ''
+  [12] = ''
+  [13] = ''
+  [14] = ''
+  [15] = ''
+  [16] = ''
+  [17] = ''
+  [18] = ''
+  [19] = ''
+  [20] = ''
+  [21] = ''
+  [22] = ''
+  [23] = ''
+  [24] = ''
+  [25] = ''
+  [26] = ''
+  [27] = ''
+  [28] = ''
+  [29] = ''
+  [30] = ''
+  [31] = ''
+  [32] = ''
+  [33] = ''
+  [34] = ''
+  [35] = ''
+  [36] = ''
+  [37] = ''
+  [38] = ''
+  [39] = ''
+  [40] = ''
+  [41] = ''
+  [42] = ''
+  [43] = ''
+  [44] = ''
+  [45] = ''
+  [46] = ''
+  [47] = ''
+  [48] = ''
+  [49] = ''
+  [50] = ''
+  [51] = ''
+  [52] = ''
+  [53] = ''
+  [54] = ''
+  [55] = ''
+  [56] = ''
+  [57] = ''
+  [58] = ''
+  [59] = ''
+  [60] = ''
+  [61] = ''
+  [62] = ''
+  [63] = ''
+  [64] = ''
+  [65] = ''
+  [66] = ''
+  [67] = ''
+  [68] = ''
+  [69] = ''
+  [70] = ''
+  [71] = ''
+  [72] = ''
+  [73] = ''
+  [74] = ''
+  [75] = ''
+  [76] = ''
+  [77] = ''
+  [78] = ''
+  [79] = ''
+  [80] = ''
+  [81] = ''
+  [82] = ''
+  [83] = ''
+  [84] = ''
+  [85] = ''
+  [86] = ''
+  [87] = ''
+  [88] = ''
+  [89] = ''
+  [90] = ''
+  [91] = ''
+  [92] = ''
+  [93] = ''
+  [94] = ''
+  [95] = ''
+  [96] = ''
+  [97] = ''
+  [98] = ''
+  [99] = ''
+  [100] = ''
+
+[VARLIST]N_VARS  Storage: DRAM  Access: RW  : INTEGER = 0
+
+[VARLIST]I  Storage: DRAM  Access: RW  : INTEGER = Uninitialized
+
+[VARLIST]J  Storage: DRAM  Access: RW  : INTEGER = Uninitialized
+
+[VARLIST]FORMAT_VAR  Storage: DRAM  Access: RW  : INTEGER = 2
+
+[VARLIST]VAR_DATA  Storage: DRAM  Access: RW  : ARRAY[100] OF STR_VAR_DATA
+     Field: VAR_DATA[1].PROG_NAME Access: RW: STRING[64] = 'MY_GLOBAL'
+     Field: VAR_DATA[1].VAR_NAME Access: RW: STRING[64] = 'MY_DATA_T'
+     Field: VAR_DATA[1].UNITIT_B Access: RW: BOOLEAN = FALSE
+     Field: VAR_DATA[1].TYPE_NAME Access: RW: STRING[16] = 'MY_BIG_STR'
+     Field: VAR_DATA[1].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[1].TYPE_VALUE Access: RW: INTEGER = 210
+     Field: VAR_DATA[1].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[2].PROG_NAME Access: RW: STRING[64] = 'MY_GLOBAL'
+     Field: VAR_DATA[2].VAR_NAME Access: RW: STRING[64] = 'MY_INT'
+     Field: VAR_DATA[2].UNITIT_B Access: RW: BOOLEAN = FALSE
+     Field: VAR_DATA[2].TYPE_NAME Access: RW: STRING[16] = 'INTEGER'
+     Field: VAR_DATA[2].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[2].TYPE_VALUE Access: RW: INTEGER = 16
+     Field: VAR_DATA[2].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[3].PROG_NAME Access: RW: STRING[64] = 'MY_GLOBAL'
+     Field: VAR_DATA[3].VAR_NAME Access: RW: STRING[64] = 'PARAM1'
+     Field: VAR_DATA[3].UNITIT_B Access: RW: BOOLEAN = FALSE
+     Field: VAR_DATA[3].TYPE_NAME Access: RW: STRING[16] = 'INTEGER'
+     Field: VAR_DATA[3].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[3].TYPE_VALUE Access: RW: INTEGER = 16
+     Field: VAR_DATA[3].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[4].PROG_NAME Access: RW: STRING[64] = 'MY_GLOBAL'
+     Field: VAR_DATA[4].VAR_NAME Access: RW: STRING[64] = 'PARAM2'
+     Field: VAR_DATA[4].UNITIT_B Access: RW: BOOLEAN = FALSE
+     Field: VAR_DATA[4].TYPE_NAME Access: RW: STRING[16] = 'INTEGER'
+     Field: VAR_DATA[4].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[4].TYPE_VALUE Access: RW: INTEGER = 16
+     Field: VAR_DATA[4].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[5].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[5].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[5].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[5].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[5].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[5].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[5].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[6].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[6].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[6].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[6].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[6].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[6].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[6].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[7].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[7].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[7].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[7].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[7].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[7].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[7].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[8].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[8].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[8].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[8].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[8].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[8].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[8].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[9].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[9].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[9].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[9].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[9].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[9].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[9].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[10].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[10].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[10].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[10].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[10].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[10].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[10].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[11].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[11].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[11].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[11].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[11].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[11].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[11].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[12].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[12].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[12].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[12].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[12].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[12].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[12].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[13].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[13].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[13].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[13].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[13].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[13].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[13].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[14].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[14].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[14].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[14].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[14].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[14].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[14].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[15].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[15].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[15].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[15].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[15].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[15].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[15].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[16].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[16].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[16].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[16].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[16].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[16].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[16].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[17].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[17].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[17].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[17].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[17].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[17].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[17].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[18].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[18].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[18].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[18].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[18].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[18].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[18].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[19].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[19].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[19].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[19].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[19].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[19].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[19].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[20].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[20].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[20].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[20].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[20].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[20].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[20].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[21].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[21].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[21].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[21].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[21].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[21].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[21].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[22].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[22].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[22].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[22].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[22].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[22].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[22].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[23].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[23].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[23].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[23].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[23].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[23].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[23].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[24].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[24].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[24].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[24].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[24].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[24].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[24].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[25].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[25].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[25].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[25].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[25].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[25].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[25].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[26].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[26].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[26].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[26].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[26].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[26].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[26].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[27].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[27].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[27].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[27].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[27].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[27].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[27].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[28].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[28].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[28].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[28].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[28].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[28].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[28].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[29].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[29].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[29].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[29].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[29].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[29].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[29].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[30].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[30].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[30].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[30].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[30].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[30].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[30].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[31].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[31].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[31].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[31].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[31].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[31].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[31].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[32].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[32].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[32].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[32].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[32].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[32].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[32].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[33].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[33].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[33].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[33].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[33].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[33].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[33].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[34].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[34].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[34].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[34].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[34].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[34].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[34].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[35].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[35].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[35].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[35].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[35].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[35].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[35].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[36].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[36].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[36].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[36].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[36].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[36].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[36].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[37].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[37].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[37].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[37].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[37].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[37].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[37].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[38].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[38].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[38].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[38].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[38].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[38].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[38].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[39].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[39].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[39].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[39].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[39].DIMS  ARRAY[3] OF INTEGER
+      [1] = 2
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[39].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[39].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[40].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[40].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[40].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[40].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[40].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[40].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[40].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[41].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[41].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[41].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[41].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[41].DIMS  ARRAY[3] OF INTEGER
+      [1] = 2
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[41].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[41].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[42].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[42].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[42].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[42].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[42].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[42].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[42].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[43].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[43].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[43].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[43].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[43].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[43].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[43].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[44].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[44].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[44].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[44].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[44].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[44].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[44].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[45].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[45].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[45].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[45].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[45].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[45].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[45].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[46].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[46].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[46].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[46].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[46].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[46].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[46].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[47].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[47].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[47].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[47].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[47].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[47].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[47].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[48].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[48].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[48].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[48].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[48].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[48].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[48].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[49].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[49].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[49].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[49].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[49].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[49].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[49].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[50].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[50].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[50].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[50].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[50].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[50].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[50].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[51].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[51].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[51].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[51].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[51].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[51].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[51].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[52].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[52].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[52].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[52].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[52].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[52].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[52].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[53].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[53].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[53].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[53].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[53].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[53].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[53].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[54].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[54].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[54].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[54].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[54].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[54].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[54].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[55].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[55].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[55].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[55].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[55].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[55].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[55].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[56].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[56].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[56].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[56].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[56].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[56].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[56].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[57].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[57].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[57].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[57].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[57].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[57].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[57].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[58].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[58].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[58].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[58].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[58].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[58].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[58].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[59].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[59].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[59].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[59].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[59].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[59].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[59].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[60].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[60].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[60].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[60].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[60].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[60].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[60].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[61].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[61].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[61].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[61].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[61].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[61].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[61].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[62].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[62].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[62].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[62].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[62].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[62].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[62].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[63].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[63].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[63].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[63].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[63].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[63].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[63].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[64].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[64].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[64].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[64].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[64].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[64].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[64].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[65].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[65].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[65].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[65].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[65].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[65].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[65].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[66].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[66].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[66].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[66].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[66].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[66].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[66].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[67].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[67].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[67].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[67].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[67].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[67].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[67].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[68].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[68].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[68].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[68].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[68].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[68].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[68].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[69].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[69].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[69].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[69].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[69].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[69].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[69].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[70].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[70].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[70].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[70].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[70].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[70].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[70].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[71].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[71].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[71].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[71].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[71].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[71].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[71].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[72].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[72].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[72].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[72].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[72].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[72].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[72].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[73].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[73].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[73].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[73].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[73].DIMS  ARRAY[3] OF INTEGER
+      [1] = 1
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[73].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[73].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[74].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[74].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[74].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[74].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[74].DIMS  ARRAY[3] OF INTEGER
+      [1] = 1
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[74].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[74].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[75].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[75].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[75].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[75].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[75].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[75].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[75].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[76].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[76].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[76].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[76].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[76].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[76].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[76].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[77].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[77].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[77].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[77].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[77].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[77].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[77].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[78].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[78].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[78].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[78].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[78].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[78].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[78].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[79].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[79].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[79].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[79].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[79].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[79].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[79].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[80].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[80].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[80].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[80].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[80].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[80].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[80].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[81].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[81].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[81].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[81].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[81].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[81].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[81].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[82].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[82].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[82].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[82].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[82].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[82].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[82].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[83].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[83].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[83].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[83].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[83].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[83].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[83].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[84].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[84].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[84].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[84].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[84].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[84].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[84].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[85].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[85].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[85].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[85].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[85].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[85].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[85].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[86].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[86].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[86].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[86].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[86].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[86].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[86].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[87].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[87].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[87].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[87].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[87].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[87].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[87].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[88].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[88].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[88].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[88].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[88].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[88].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[88].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[89].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[89].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[89].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[89].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[89].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[89].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[89].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[90].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[90].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[90].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[90].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[90].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[90].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[90].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[91].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[91].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[91].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[91].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[91].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[91].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[91].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[92].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[92].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[92].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[92].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[92].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[92].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[92].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[93].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[93].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[93].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[93].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[93].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[93].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[93].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[94].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[94].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[94].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[94].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[94].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[94].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[94].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[95].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[95].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[95].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[95].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[95].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[95].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[95].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[96].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[96].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[96].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[96].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[96].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[96].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[96].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[97].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[97].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[97].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[97].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[97].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[97].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[97].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[98].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[98].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[98].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[98].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[98].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[98].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[98].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[99].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[99].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[99].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[99].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[99].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[99].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[99].SLEN Access: RW: INTEGER = 0
+     Field: VAR_DATA[100].PROG_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[100].VAR_NAME Access: RW: STRING[64] = ''
+     Field: VAR_DATA[100].UNITIT_B Access: RW: BOOLEAN = TRUE
+     Field: VAR_DATA[100].TYPE_NAME Access: RW: STRING[16] = ''
+     Field: VAR_DATA[100].DIMS  ARRAY[3] OF INTEGER
+      [1] = 0
+      [2] = 0
+      [3] = 0
+     Field: VAR_DATA[100].TYPE_VALUE Access: RW: INTEGER = 0
+     Field: VAR_DATA[100].SLEN Access: RW: INTEGER = 0
+
+[VARLIST]DEBUG  Storage: DRAM  Access: RW  : BOOLEAN = FALSE
+
+[VARLIST]VAR_PROG_NAME  Storage: DRAM  Access: RW  : STRING[64] = ''
+
+[VARLIST]TMP_VAR_NAME  Storage: DRAM  Access: RW  : STRING[64] = 'tmp_var_strct'
+
+[VARLIST]TYP_PROG_NAME  Storage: DRAM  Access: RW  : STRING[64] = 'MY_GLOBAL'
+
+[VARLIST]TYPE_NAME  Storage: DRAM  Access: RW  : STRING[16] = 'MY_BIG_STR'
+
+[VARLIST]GROUP_NUM  Storage: DRAM  Access: RW  : INTEGER = 0
+
+[VARLIST]TMP_VAR_STRCT  Storage: DRAM  Access: RW  : MY_BIG_STR = 
+     Field: TMP_VAR_STRCT.FIELD1.FIELD1 Access: RW: INTEGER = Uninitialized
+     Field: TMP_VAR_STRCT.FIELD1.FIELD2 Access: RW: STRING[16] = Uninitialized
+   Field: TMP_VAR_STRCT.FIELD2 Access: RW: REAL = Uninitialized
+

@@ -1,0 +1,57 @@
+print "Robotics IoT - Static Assignment Loading..."
+
+!--==========================================================
+!-- GENERAL PURPOSE REGISTERS: R[50]...
+!-- HR[1] -> R[50]
+!-- SIZE: 256 means R[50]..R[305]
+!--==========================================================
+SETVAR $SNPX_ASG[1].$ADDRESS 1
+SETVAR $SNPX_ASG[1].$SIZE 256
+SETVAR $SNPX_ASG[1].$VAR_NAME "R[50]"
+SETVAR $SNPX_ASG[1].$MULTIPLY 1
+!--==========================================================
+!-- STRING REGISTERS (80 char => 40 registers)
+!-- HR[257] -> SR1[1]
+!--==========================================================
+SETVAR $SNPX_ASG[2].$ADDRESS 257
+SETVAR $SNPX_ASG[2].$SIZE 40
+SETVAR $SNPX_ASG[2].$VAR_NAME "SR1[1]"
+SETVAR $SNPX_ASG[2].$MULTIPLY 1
+!--==========================================================
+!-- POSITION REGISTER PR[1] XYZWPR
+!-- NOTE: On some systems PR element assignment is done via
+!-- Dynamic Assignment (55.4) instead of static SNPX_ASG.
+!-- If your controller accepts PR[1].X style, you can enable:
+!--==========================================================
+SETVAR $SNPX_ASG[3].$ADDRESS 301
+SETVAR $SNPX_ASG[3].$SIZE 2
+SETVAR $SNPX_ASG[3].$VAR_NAME "PR[1].X"
+SETVAR $SNPX_ASG[3].$MULTIPLY 1
+
+SETVAR $SNPX_ASG[4].$ADDRESS 303
+SETVAR $SNPX_ASG[4].$SIZE 2
+SETVAR $SNPX_ASG[4].$VAR_NAME "PR[1].Y"
+SETVAR $SNPX_ASG[4].$MULTIPLY 1
+
+SETVAR $SNPX_ASG[5].$ADDRESS 305
+SETVAR $SNPX_ASG[5].$SIZE 2
+SETVAR $SNPX_ASG[5].$VAR_NAME "PR[1].Z"
+SETVAR $SNPX_ASG[5].$MULTIPLY 1
+
+SETVAR $SNPX_ASG[6].$ADDRESS 307
+SETVAR $SNPX_ASG[6].$SIZE 2
+SETVAR $SNPX_ASG[6].$VAR_NAME "PR[1].W"
+SETVAR $SNPX_ASG[6].$MULTIPLY 1
+
+SETVAR $SNPX_ASG[7].$ADDRESS 309
+SETVAR $SNPX_ASG[7].$SIZE 2
+SETVAR $SNPX_ASG[7].$VAR_NAME "PR[1].P"
+SETVAR $SNPX_ASG[7].$MULTIPLY 1
+
+SETVAR $SNPX_ASG[8].$ADDRESS 311
+SETVAR $SNPX_ASG[8].$SIZE 2
+SETVAR $SNPX_ASG[8].$VAR_NAME "PR[1].R"
+SETVAR $SNPX_ASG[8].$MULTIPLY 1
+
+print "Assignments were assigned."
+print "Cycle power robot."

@@ -1,0 +1,265 @@
+--------------------------------------------------------------------------------
+-- VA2KCL
+-- Reads a FANUC variable dump (.VA) and converts every initialised value into
+-- a KCL "SET VAR" command, written one per line to an output file.
+--
+--   [VARLIST]MY_PROG_LIST  Storage: DRAM  Access: RW  : ARRAY[100] OF STRING[64]
+--     [1] = 'MY_GLOBAL'
+--   ->
+--   KCL SET VAR [VARLIST]MY_PROG_LIST[1] = 'MY_GLOBAL'
+--
+-- Handled line kinds:
+--   [PROG]NAME ... : TYPE = value        scalar          -> emitted
+--   [PROG]NAME ... : ARRAY[..] OF TYPE   array header    -> sets array base
+--   [PROG]NAME ... : STRUCT_TYPE =       struct header   -> ignored (fields follow)
+--     [i] = value / [i,j] = value        array element   -> base + index
+--   Field: A.B Access: RW: TYPE = value  struct field    -> emitted
+--   Field: A.B  ARRAY[n] OF TYPE         array in struct -> sets array base
+-- Skipped: 'Uninitialized' values, and (optionally) empty strings ''.
+-- Not handled: POSITION / XYZWPR / JOINTPOS (multi-line formats).
+--------------------------------------------------------------------------------
+PROGRAM VA2KCL
+%COMMENT = '1.0.2'
+%NOLOCKGROUP
+%NOBUSYLAMP
+
+CONST
+  IN_FILE    = 'MD:VARLIST.VA'
+  OUT_FILE   = 'UD1:VARLIST.CM'
+  CMD_PREFIX = 'KCL SET VAR '   -- use 'SET VAR ' for a RUNCF command file
+  SKIP_EMPTY = 1                -- 1 = do not emit elements whose value is ''
+  EOF_STATUS = 2021             -- FILE-021 End of file
+
+VAR
+  f_in      : FILE
+  f_out     : FILE
+  line_raw  : STRING[254]
+  prefix    : STRING[64]        -- current '[PROG]'
+  base      : STRING[200]       -- current array base '[PROG]NAME', '' if none
+  status    : INTEGER
+  n_lines   : INTEGER
+  n_out     : INTEGER
+  n_skip    : INTEGER
+  done      : BOOLEAN
+
+--------------------------------------------------------------------------------
+ROUTINE is_ws(c : STRING) : BOOLEAN
+BEGIN
+  RETURN ((c = ' ') OR (c = CHR(9)) OR (c = CHR(10)) OR (c = CHR(13)))
+END is_ws
+
+--------------------------------------------------------------------------------
+-- res = s without leading/trailing blanks, tabs, CR, LF
+ROUTINE str_trim(s : STRING; res : STRING)
+VAR
+  i  : INTEGER
+  j  : INTEGER
+  n  : INTEGER
+  go_ : BOOLEAN
+BEGIN
+  n = STR_LEN(s)
+  i = 1
+  go_ = TRUE
+  WHILE go_ DO
+    IF i > n THEN
+      go_ = FALSE
+    ELSE
+      IF is_ws(SUB_STR(s, i, 1)) THEN
+        i = i + 1
+      ELSE
+        go_ = FALSE
+      ENDIF
+    ENDIF
+  ENDWHILE
+
+  j = n
+  go_ = TRUE
+  WHILE go_ DO
+    IF j < i THEN
+      go_ = FALSE
+    ELSE
+      IF is_ws(SUB_STR(s, j, 1)) THEN
+        j = j - 1
+      ELSE
+        go_ = FALSE
+      ENDIF
+    ENDIF
+  ENDWHILE
+
+  IF j < i THEN
+    res = ''
+  ELSE
+    res = SUB_STR(s, i, j - i + 1)
+  ENDIF
+END str_trim
+
+--------------------------------------------------------------------------------
+-- Returns TRUE if the line contains ' = '; val = trimmed text after it.
+ROUTINE get_value(t : STRING; val : STRING) : BOOLEAN
+VAR
+  p   : INTEGER
+  n   : INTEGER
+  tmp : STRING[254]
+BEGIN
+  val = ''
+  p = INDEX(t, ' = ')
+  IF p = 0 THEN
+    RETURN (FALSE)
+  ENDIF
+  n = STR_LEN(t)
+  IF p + 3 <= n THEN
+    tmp = SUB_STR(t, p + 3, n - p - 2)
+    str_trim(tmp, val)
+  ENDIF
+  RETURN (TRUE)
+END get_value
+
+--------------------------------------------------------------------------------
+-- First token of s (up to the first blank)
+ROUTINE first_token(s : STRING; tok : STRING)
+VAR
+  p : INTEGER
+BEGIN
+  p = INDEX(s, ' ')
+  IF p = 0 THEN
+    tok = s
+  ELSE
+    tok = SUB_STR(s, 1, p - 1)
+  ENDIF
+END first_token
+
+--------------------------------------------------------------------------------
+ROUTINE emit(full_name : STRING; val : STRING)
+BEGIN
+  IF (full_name = '') OR (val = '') THEN
+    RETURN                           -- struct header / malformed line
+  ENDIF
+  IF val = 'Uninitialized' THEN
+    n_skip = n_skip + 1
+    RETURN
+  ENDIF
+  IF (SKIP_EMPTY = 1) AND (val = CHR(39) + CHR(39)) THEN
+    n_skip = n_skip + 1
+    RETURN
+  ENDIF
+  -- CHR(13) + CR gives CR LF; the .CM executor needs CR LF line ends
+  WRITE f_out (CMD_PREFIX, full_name, ' = ', val, CHR(13), CR)
+  n_out = n_out + 1
+END emit
+
+--------------------------------------------------------------------------------
+ROUTINE process_line(raw : STRING)
+VAR
+  t      : STRING[254]
+  rest   : STRING[254]
+  nm     : STRING[128]
+  val    : STRING[254]
+  p      : INTEGER
+  n      : INTEGER
+  has_eq : BOOLEAN
+BEGIN
+  str_trim(raw, t)
+  n = STR_LEN(t)
+  IF n = 0 THEN
+    RETURN
+  ENDIF
+
+  -- 1. Top-level variable header: starts in column 1 with '['
+  IF SUB_STR(raw, 1, 1) = '[' THEN
+    p = INDEX(t, ']')
+    IF (p = 0) OR (p >= n) THEN
+      RETURN
+    ENDIF
+    prefix = SUB_STR(t, 1, p)
+    rest = SUB_STR(t, p + 1, n - p)
+    first_token(rest, nm)
+    has_eq = get_value(raw, val)
+    IF has_eq THEN
+      base = ''
+      emit(prefix + nm, val)
+    ELSE
+      base = prefix + nm
+    ENDIF
+    RETURN
+  ENDIF
+
+  -- 2. Structure field: 'Field: <path> ...'
+  IF n > 7 THEN
+    IF SUB_STR(t, 1, 7) = 'Field: ' THEN
+      rest = SUB_STR(t, 8, n - 7)
+      first_token(rest, nm)
+      has_eq = get_value(raw, val)
+      IF has_eq THEN
+        base = ''
+        emit(prefix + nm, val)
+      ELSE
+        base = prefix + nm
+      ENDIF
+      RETURN
+    ENDIF
+  ENDIF
+
+  -- 3. Array element: '[i] = value' (indented)
+  IF SUB_STR(t, 1, 1) = '[' THEN
+    IF base = '' THEN
+      RETURN
+    ENDIF
+    p = INDEX(t, ']')
+    IF p = 0 THEN
+      RETURN
+    ENDIF
+    has_eq = get_value(raw, val)
+    IF has_eq THEN
+      emit(base + SUB_STR(t, 1, p), val)
+    ENDIF
+  ENDIF
+  -- anything else (position data, comments) is ignored
+END process_line
+
+--------------------------------------------------------------------------------
+BEGIN
+  n_lines = 0
+  n_out   = 0
+  n_skip  = 0
+  prefix  = ''
+  base    = ''
+
+  OPEN FILE f_in ('RO', IN_FILE)
+  status = IO_STATUS(f_in)
+  IF status <> 0 THEN
+    WRITE TPERROR ('VA2KCL: open ', IN_FILE, ' failed ', status, CR)
+    ABORT
+  ENDIF
+
+  OPEN FILE f_out ('RW', OUT_FILE)
+  status = IO_STATUS(f_out)
+  IF status <> 0 THEN
+    CLOSE FILE f_in
+    WRITE TPERROR ('VA2KCL: open ', OUT_FILE, ' failed ', status, CR)
+    ABORT
+  ENDIF
+
+  done = FALSE
+  WHILE NOT done DO
+    line_raw = ''
+    READ f_in (line_raw)
+    status = IO_STATUS(f_in)
+    IF (status = 0) OR (status = EOF_STATUS) THEN
+      IF STR_LEN(line_raw) > 0 THEN
+        n_lines = n_lines + 1
+        process_line(line_raw)
+      ENDIF
+    ENDIF
+    IF status <> 0 THEN
+      done = TRUE
+    ENDIF
+  ENDWHILE
+
+  CLOSE FILE f_in
+  CLOSE FILE f_out
+
+  IF status <> EOF_STATUS THEN
+    WRITE TPERROR ('VA2KCL: read error ', status, CR)
+  ENDIF
+  WRITE TPDISPLAY ('VA2KCL: lines=', n_lines, ' cmds=', n_out, ' skipped=', n_skip, CR)
+END VA2KCL
