@@ -1,0 +1,20 @@
+LOGGER st= 0 len= 61 |[LOGGER]CMOS_FLG  Storage: DRAM  Access: RW  : BOOLEAN = TRUE|
+LOGGER st= 0 len= 73 |[LOGGER]LOG_STR  Storage: DRAM  Access: RW  : STRING[254] = Uninitialized|
+LOGGER st= 0 len= 67 |[LOGGER]PIP_CONFIGURED  Storage: DRAM  Access: RW  : BOOLEAN = TRUE|
+LOGGER st= 0 len= 62 |[LOGGER]PRG_STOP  Storage: DRAM  Access: RW  : BOOLEAN = FALSE|
+LOGGER st= 0 len= 59 |[LOGGER]REG_INDEX  Storage: DRAM  Access: RW  : INTEGER = 1|
+LOGGER st= 0 len= 65 |[LOGGER]REG_VAL  Storage: DRAM  Access: RW  : REAL = 1.400000e+01|
+LOGGER st= 0 len= 69 |[LOGGER]REG_VAL_OLD  Storage: DRAM  Access: RW  : REAL = 1.400000e+01|
+LOGGER st= 0 len= 56 |[LOGGER]STATUS  Storage: DRAM  Access: RW  : INTEGER = 0|
+LOGGER st= 0 len= 77 |[LOGGER]SYS_TIME_STR  Storage: DRAM  Access: RW  : STRING[32] = Uninitialized|
+LOGGER st= 0 len= 70 |[LOGGER]TIME_INT  Storage: DRAM  Access: RW  : INTEGER = Uninitialized|
+LOGGER st= 2021 len= 0 ||
+MY_GLOBAL st= 0 len= 64 |[MY_GLOBAL]MY_DATA_T  Storage: DRAM  Access: RW  : MY_BIG_STR = |
+MY_GLOBAL st= 0 len= 74 |     Field: MY_DATA_T.FIELD1.FIELD2 Access: RW: STRING[16] = Uninitialized|
+MY_GLOBAL st= 0 len= 0 ||
+MY_GLOBAL st= 0 len= 0 ||
+MY_GLOBAL st= 0 len= 0 ||
+MY_GLOBAL st= 2021 len= 0 ||
+SAVE_LOG st= 0 len= 69 |[SAVE_LOG]DEST_PATH  Storage: DRAM  Access: RW  : STRING[254] = 'FR:'|
+SAVE_LOG st= 0 len= 61 |[SAVE_LOG]STATUS  Storage: DRAM  Access: RW  : INTEGER = 2014|
+SAVE_LOG st= 2021 len= 0 ||

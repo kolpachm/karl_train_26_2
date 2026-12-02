@@ -20,22 +20,27 @@
 -- Not handled: POSITION / XYZWPR / JOINTPOS (multi-line formats).
 --------------------------------------------------------------------------------
 PROGRAM VA2KCL
-%COMMENT = '2.0.3'
+%COMMENT = '4.0.1'
 %NOLOCKGROUP
 %NOBUSYLAMP
 
 CONST
   VA_DEV     = 'MD:'            -- where <PROG>.VA files are read from
   VA_EXT     = '.VA'
-  MAX_PROGS  = 20               -- size of prg_list
+  MAX_PROGS  = 20               -- size of prg_list (must match CHSMAIN)
   OUT_FILE   = 'UD1:VAR_RELOAD.CM'
   CMD_PREFIX = 'KCL SET VAR '   -- .CM format; for a .CF (RUNCF) use 'SET VAR '
   SKIP_EMPTY = 1                -- 1 = do not emit elements whose value is ''
   EOF_STATUS = 2021             -- FILE-021 End of file
+  USE_COPY   = 0                -- 1 = COPY_FILE the .VA to TMP_FILE, parse the copy
+  TMP_FILE   = 'RD:VA2KCL.TMP'  -- temp copy (RD: = RAM disk)
+  DBG_FILE   = 'UD1:VA2KCL.LOG' -- raw READ log, written only when b_log = TRUE
+  MSG_PREFIX = 'PRINT '         -- .CM progress message: PRINT "text"
 
 VAR
-  -- Programs whose variables are exported. Fill in from TP
-  -- (DATA > KAREL Vars) or with SET VAR; '' / uninitialised entries are skipped.
+  -- Programs whose variables are exported. Owned by CHSMAIN (CMOS); the
+  -- declaration there must be identical (same size MAX_PROGS, STRING[32]).
+  -- '' / uninitialised entries are skipped.
   prg_list IN CMOS FROM chsmain : ARRAY[MAX_PROGS] OF STRING[32]
 
   f_in      : FILE
@@ -50,6 +55,9 @@ VAR
   n_skip    : INTEGER
   n_files   : INTEGER
   n_fail    : INTEGER
+  f_dbg     : FILE
+  b_log     : BOOLEAN           -- TRUE = write DBG_FILE (uninitialised = FALSE)
+  do_log    : BOOLEAN           -- effective log switch for this run
 
 --------------------------------------------------------------------------------
 ROUTINE is_ws(c : STRING) : BOOLEAN
@@ -226,6 +234,13 @@ BEGIN
 END process_line
 
 --------------------------------------------------------------------------------
+-- Writes  PRINT "msg"  to the .CM file (shown to the user while it executes)
+ROUTINE cm_print(msg : STRING)
+BEGIN
+  WRITE f_out (MSG_PREFIX, CHR(34), msg, CHR(34), CHR(13), CR)
+END cm_print
+
+--------------------------------------------------------------------------------
 -- Converts <VA_DEV><prog><VA_EXT> and appends the commands to f_out.
 -- A file that cannot be opened is reported and skipped (no abort).
 ROUTINE convert_file(prog : STRING)
@@ -242,6 +257,16 @@ BEGIN
   prefix = ''
   base   = ''
 
+  IF USE_COPY = 1 THEN
+    COPY_FILE(fname, TMP_FILE, TRUE, FALSE, st)
+    IF st <> 0 THEN
+      WRITE TPERROR ('VA2KCL: copy ', fname, ' failed ', st, CR)
+      n_fail = n_fail + 1
+      RETURN
+    ENDIF
+    fname = TMP_FILE
+  ENDIF
+
   OPEN FILE f_in ('RO', fname)
   st = IO_STATUS(f_in)
   IF st <> 0 THEN
@@ -250,11 +275,18 @@ BEGIN
     RETURN
   ENDIF
 
+  cm_print('Loading [' + prog + '] variables ...')
+
   at_end = FALSE
   WHILE NOT at_end DO
     line_raw = ''
-    READ f_in (line_raw, CR)
+    -- No CR item: READ of a STRING already consumes the line terminator;
+    -- an extra CR skips the whole next line.
+    READ f_in (line_raw)
     st = IO_STATUS(f_in)
+    IF do_log THEN
+      WRITE f_dbg (prog, ' st=', st, ' len=', STR_LEN(line_raw), ' |', line_raw, '|', CHR(13), CR)
+    ENDIF
     IF (st = 0) OR (st = EOF_STATUS) THEN
       IF STR_LEN(line_raw) > 0 THEN
         n_lines = n_lines + 1
@@ -279,6 +311,7 @@ END convert_file
 
 --------------------------------------------------------------------------------
 BEGIN
+  WRITE TPDISPLAY (CHR(128), CHR(137))   -- clear window, cursor home
   n_lines = 0
   n_out   = 0
   n_skip  = 0
@@ -291,7 +324,22 @@ BEGIN
     WRITE TPERROR ('VA2KCL: open ', OUT_FILE, ' failed ', status, CR)
     ABORT
   ENDIF
-  WRITE TPDISPLAY (CHR(128),CHR(137))
+
+  do_log = FALSE
+  IF NOT UNINIT(b_log) THEN
+    do_log = b_log
+  ENDIF
+  IF do_log THEN
+    OPEN FILE f_dbg ('RW', DBG_FILE)
+    status = IO_STATUS(f_dbg)
+    IF status <> 0 THEN
+      WRITE TPERROR ('VA2KCL: open ', DBG_FILE, ' failed ', status, CR)
+      do_log = FALSE
+    ENDIF
+  ENDIF
+
+  cm_print('VAR_RELOAD: restoring variables ...')
+
   FOR k = 1 TO MAX_PROGS DO
     IF NOT UNINIT(prg_list[k]) THEN
       IF prg_list[k] <> '' THEN
@@ -300,7 +348,12 @@ BEGIN
     ENDIF
   ENDFOR
 
+  WRITE f_out (MSG_PREFIX, CHR(34), 'VAR_RELOAD: done,', n_out, ' variables set', CHR(34), CHR(13), CR)
   CLOSE FILE f_out
+  IF do_log THEN
+    CLOSE FILE f_dbg
+  ENDIF
+
   WRITE TPDISPLAY ('VA2KCL: files=', n_files, ' failed=', n_fail, CR)
   WRITE TPDISPLAY ('lines=', n_lines, ' cmds=', n_out, ' skipped=', n_skip, CR)
 END VA2KCL
